@@ -1,0 +1,41 @@
+# =============================================================================
+# Feedly Threat Actor IOC Extractor — Configuration Template
+# =============================================================================
+#
+# Copy this file to config.yaml and fill in your credentials:
+#   cp config.yaml.template config.yaml
+#
+# Priority order for settings (highest to lowest):
+#   1. Command-line flags  (--api-key, --interval, etc.)
+#   2. This config file
+#   3. FEEDLY_API_KEY environment variable / .env file
+#
+# =============================================================================
+
+feedly:
+  # Your Feedly Enterprise API token (required)
+  # Obtain yours at: https://feedly.com/v3/auth/dev
+  # Alternatively set the FEEDLY_API_KEY environment variable
+  api_token: "YOUR_FEEDLY_API_TOKEN_HERE"
+
+# =============================================================================
+# Default values — all of these can be overridden per-run with CLI flags
+# =============================================================================
+
+defaults:
+  # Time window for the relationships query.
+  # Choices: LAST_7_DAYS | LAST_30_DAYS | LAST_3_MONTHS | LAST_6_MONTHS | LAST_1_YEAR | FOREVER
+  interval: "FOREVER"
+
+  # Default output format.
+  # Choices: txt | json | csv
+  format: "json"
+
+  # Comma-separated IOC type filter applied to every run.
+  # Choices: ip, domain, hash, url, email, other, all
+  ioc_types: "all"
+
+  # If set, output files are written here with an auto-generated timestamped name.
+  # Leave blank to write to stdout unless --output is provided on the CLI.
+  output_dir: ""
+  # output_dir: "./output"
